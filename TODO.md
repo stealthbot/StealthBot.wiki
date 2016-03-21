@@ -7,6 +7,7 @@
 - Database manager nodes are collapsed on save.
 - Database manager group check boxes don't stick/have funky behavior.
 - Crash when deleting a command from a script that no longer exists.
+- Add config option for an email address that's always used for account registrations.
 
 - Add BNFTP support
 - Organize menus and settings
