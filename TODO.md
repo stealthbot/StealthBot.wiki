@@ -1,6 +1,5 @@
 - Overflow in frmChat.AddQ(), probably caused by GetTickCount().
 - Add command (or sub-command) to get the number of shitlist entries or phrase bans.
-- Add server-provided channel list to bot menu.
 - Optionally infer username extensions (@Azeroth, @USEast, etc) from the calling user for commands.
 - Database manager nodes are collapsed on save.
 - Database manager group check boxes don't stick/have funky behavior.
