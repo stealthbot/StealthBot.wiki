@@ -1,22 +1,22 @@
-This is a list of variables declared in modGlobals and their purpose.
+This is a list of variables declared in modGlobals and their purpose. Items marked with [REMOVED] have been taken out in the reorg branch.
 
 - long uTicks - tracks uptime, incremented every second on a timer
-- byte ForcedJoinsOn - appears to be unused
+- [REMOVED] byte ForcedJoinsOn - appears to be unused
 - long ReconnectTimerID - used for auto reconnecting
 - long ExReconnectTimerID - used for reconnecting
-- long UnsquelchTimerID - appears to be unused
+- [REMOVED] long UnsquelchTimerID - appears to be unused
 - long SCReloadTimerID - used to delay script reloads
 - long ClanAcceptTimerID - used to time clan invites
 - long QueueTimerID - used for timing the queue
-- long AutoChatFilter - appears to be unused
+- [REMOVED] long AutoChatFilter - appears to be unused
 - bool rtbWhispersVisible - if the whisper window is visible
 - bool cboSendHadFocus - resets focus to send box on form focus
 - long cboSendSelStart - used for tracking cursor position in send box (for auto-complete)
 - long cboSendSelLength - same purpose as cboSendSelStart
 - bool RealmError - true if the realm process encountered an error
-- string PacketLogFilePath - appears to be unused
+- [REMOVED] string PacketLogFilePath - appears to be unused
 - bool LogPacketTraffic - indicates that packet traffic should be logged
-- long ScriptMenu_ParentID - unused
+- [REMOVED] long ScriptMenu_ParentID - unused
 - long CfgVersion - config file version
 
 - udtGetAccessResponse VoteInitiator - user who initiated vote
@@ -28,7 +28,7 @@ This is a list of variables declared in modGlobals and their purpose.
 - clsBNLSRecvBuffer BNLSBuffer - holds data received by BNLS
 - clsErrorHandler GErrorHandler - used for looking up error codes
 
-- bool AttemptedFirstReconnect - appears to be unused
+- [REMOVED] bool AttemptedFirstReconnect - appears to be unused
 - string ConfigOverride - overriden location of config file (-cpath arg)
 - string CommandLine - command line arguments
 - long lLauncherVersion - version of the launcher
@@ -60,11 +60,11 @@ This is a list of variables declared in modGlobals and their purpose.
 - Collection PublicChannels - stores public channel list sent by the server
 - bool SkipUICEvents - don't process UserInChannel events (for performance reasons in certain channels)
 
-- bool DisableMonitor - unused
+- [REMOVED] bool DisableMonitor - unused
 - bool JoinMessagesOff - join leave messages are disabled
 - bool Filters - true if chat filtering is enabled.. should really be renamed
-- bool mail - unused
-- string Mimic - unused
+- bool mail - indicates if the mail system is enabled
+- [REMOVED] string Mimic - unused
 - bool BotLoaded - appears to be set and never referenced
 - string ProtectMsg - channel protection message, should really be in botvars or something
 
@@ -72,18 +72,18 @@ This is a list of variables declared in modGlobals and their purpose.
 - Date LastWhisperFromTime - time the last whisper was received
 - string LastWhisperTo - last user a whisper was sent to, for /rw
 - bool Caching - waiting for information, used with channel sweep commands
-- string[] UserTracker - unused
+- [REMOVED] string[] UserTracker - unused
 - bool Dii - true if using diablo 2
 - bool PPL - true if requesting a public profile
 - string PPLRespondTo - user requesting a public profile
 - long MyFlags - the bot's current channel flags
-- bool Unsquelching - true if unsquelching someone, doesn't appear to be used
+- [REMOVED] bool Unsquelching - true if unsquelching someone, doesn't appear to be used
 - int BanCount - it's a global variable.. and also a local variable in many places, and a property of the  channel object... i dunno
 - string g_lastQueueUser - the last user ... for something, used in ssc.addq
 - bool PassedClanMotdCheck - used for passive, silent motd update checks
 - bool g_request_receipt - true if waiting on a response for something
 
-- byte LastAdd - unused
+- [REMOVED] byte LastAdd - unused
 - string WatchUser - user being watched (red highlight)
 - bool bFlood - checked several times but never assigned, appears to be part of the old emergency flood protection system
 - clsBotVars BotVars - bot variables
@@ -94,20 +94,20 @@ This is a list of variables declared in modGlobals and their purpose.
 - long LastWhisperTime - last tick count when a whisper was received, assigned but never used
 
 - string[] Phrases - phrase bans
-- string[] ClientBans - unused, held banned clients before this was done by the database
+- [REMOVED] string[] ClientBans - unused, held banned clients before this was done by the database
 - bool PhraseBans - true if phrase bans are enabled
 - bool SuppressProfileOutput - hides server response to a profile request
 - string SpecificProfileKey - a specific profile key waiting to be received
 - string[] Catch - list of catch phrases
-- udtChanList gChannel - old channel info struct
+- [REMOVED] udtChanList gChannel - old channel info struct
 - udtBanList[] gBans - the bot's internal banlist
 - udtOutFilters[] gOutFilters - outgoing chat filter replacements
-- Collection colSafelist - unused, list of safelisted users before new database system
+- [REMOVED] Collection colSafelist - unused, list of safelisted users before new database system
 - string[] gFilters - list of chat filters
-- Collection colQueue - appears to be unused
+- [REMOVED] Collection colQueue - appears to be unused
 - udtDatabase[] DB - the user database
-- string[] gFloodSafelist - probably unused, part of the old EFP system
-- string[] Last4Messages - unused, referenced in commented out modOtherCode.SpamCheck()
+- [REMOVED] string[] gFloodSafelist - probably unused, part of the old EFP system
+- [REMOVED] string[] Last4Messages - unused, referenced in commented out modOtherCode.SpamCheck()
 - int AutoModSafelistValue - level of access required to be safe from automatic moderation
 
 - long ExReconTicks - used with the extended reconnect timer
@@ -116,8 +116,8 @@ This is a list of variables declared in modGlobals and their purpose.
 - int VoteDuration - duration of a vote (/vote system)
 - clsDataBuffer PBuffer - outgoing packet buffer
 - clsCTooltip ListToolTip - tool tip for lists (channel, clan, etc)
-- byte AwaitingEmailReg - unused
-- int g_ThisIconCode - appears to be unused, assigned but never checked
+- [REMOVED] byte AwaitingEmailReg - unused
+- [REMOVED] int g_ThisIconCode - appears to be unused, assigned but never checked
 
-- bool Highlighted - appears to be unused
+- [REMOVED] bool Highlighted - appears to be unused
 - long MatchIndex - something with name auto-complete
