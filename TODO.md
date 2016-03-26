@@ -8,11 +8,14 @@
 - Update installer with new Warden.dll, CheckRevision.ini, and libeay32.dll files from [this announcement](http://www.stealthbot.net/forum/index.php?/forum-4/announcement-4-diablo-2warcraft-iii-update-version-check-failed/).
 - Find out if BNCSUtil.dll is still needed for anything and if not, remove it.
 - Outgoing chat filters affect internal commands. They should only be applied on AddQ.
-
 - make a function to get console access, or make console access a static object instead of building it every time
-- remove some leftover code relating to clan SBs (from SSC)
+- remove some leftover code relating to clan SBs (from SSC and a few other places)
+- remove anti-idle code for op [vL] in fromChat.Timer_Timer()
 - stop using the old udtDatabase type and switch to clsDBEntryObj for the database
-- "idlebans" command should default to showing the status, and the first argument should be optional.
+- "idlebans" command should default to showing the status, and the first argument should be optional. (there are some other commands like this as well)
+- add right  click menu option to "add to database" for channel list users
+- IP banned from realms server when making a new character?
+- redundant messages shown when /who'ing a restricted channel
 
 - Add BNFTP support
 - Organize menus and settings
