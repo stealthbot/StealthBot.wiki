@@ -20,3 +20,4 @@
 - Add BNFTP support
 - Organize menus and settings
 - Organize config.ini
+- Normalize commands (pon/poff vs pbans on/off etc)
