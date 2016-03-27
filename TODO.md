@@ -11,12 +11,11 @@
 - add right click menu option to "add to database" for channel list users
 - **Scripting**
  - Integrate script manager
- - Expose CD key decoding
- - Expose CheckRevision
+ - Expose CheckRevision (?)
 
 ## Internal
 - [reorg?] Replace hard-coded strings with constant values, especially when they involve the config and file paths.
-- make a function to get console accessno, or make console access a static object instead of building it every time
+- make a function to get console access, or make console access a static object instead of building it every time
 - stop using the old udtDatabase type and switch to clsDBEntryObj for the database
 
 ## Misc
