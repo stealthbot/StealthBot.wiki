@@ -40,3 +40,4 @@
     - TwipsPerPixelY() As Single - for script UI conversions
     - ScreenWidth() As Single - for script UI
     - ScreenHeight() As Single - for script UI
+- Using new installer (NSI) since old system doesn't work on modern VS2013/2015 or VB6... It's kinda thrown together though and may have bugs (please test clean install).
