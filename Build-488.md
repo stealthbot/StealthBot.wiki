@@ -3,9 +3,9 @@
 - Moved CheckRevision.ini to the profile folder.
 - Removed some script event calls that are no longer needed. This may break some compatibility with older plugins.
 - Updated Step-by-Step config
-- Renamed Bot -> QuickChannels to Bot -> Channel List and added public channels to this list.
+- Renamed Bot -> QuickChannels to Bot -> Channel List and added public channels, the home channel, and the previous channel to this list.
 - Public channels are now correctly joined
-- Improved the process for joining channels to more accurately emulate the client. The configured home channel will now be - joined immediately without going through the server default channel. Home channel can now be left blank to use the server default as a home.
+- Improved the process for joining channels to more accurately emulate the client. The configured home channel will now be  joined immediately without going through the server default channel. Home channel can now be left blank to use the server default as a home.
 - Removed server IPs from settings form dropdown. Custom server lists can be added to the "servers.txt" file in the profile folder.
 - Added more options for Email registration. A default email can now be configured in the advanced connection settings panel. This email will be used to register all accounts created with the bot.
 - Updated icon
@@ -17,7 +17,7 @@
 - Outgoing chat filters no longer affect internal commands, and are not applied to external commands or their associated usernames (only messages).
 - Improved the CD key manager. Keys are now shown next to the icons for their associated product. Double-clicking on a key will assign it.
 - Updated database manager to use the same TreeView used everywhere else. Merged all database entries into a single list. - Fixed the group selection menu.
-- Added CD key decoding class to handle processing CD keys. This can be accessed in scripting by calling CreateKeyDecoder() with the key you want to process.
+- Added CD key decoding class to handle processing CD keys.
 - Re-arranged settings form (Settings -> Bot Settings) panels to be more organized and logical.
 - Moved the option for using the automatic BNLS server finder to the server dropdown box.
 - Updated Diablo 2 realms support. Added support for multiple realms, as well as switching and upgrading characters.
@@ -29,3 +29,14 @@
 - 'Scripting -> Open script folder' will now attempt to create the folder if it doesn't exist.
 - The /unban command can now be used without a username. The last user to be stored in the bot's banlist will be unbanned.
 - The auto-complete postfix is now only applied for the first word typed in the input box.
+- Fixed text becoming black when changing chat font or size.
+- BotVars added:
+    - BotVars.LastChannel - channel previously in; cleared on disconnect
+- SSC added functions:
+    - CreateKeyDecoder() As clsKeyDecoder - object allowing key decoding (same new object used internally)
+    - GetAllFonts() As String() - array of installed fonts
+    - Clipboard() as VB.Clipboard - system clipboard access
+    - TwipsPerPixelX() As Single - for script UI conversions
+    - TwipsPerPixelY() As Single - for script UI conversions
+    - ScreenWidth() As Single - for script UI
+    - ScreenHeight() As Single - for script UI
