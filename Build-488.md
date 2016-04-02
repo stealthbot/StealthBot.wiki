@@ -22,7 +22,7 @@
 - Moved the option for using the automatic BNLS server finder to the server dropdown box.
 - Updated Diablo 2 realms support. Added support for multiple realms, as well as switching and upgrading characters.
 - Fixed an overflow upon seeing a user with more than 65k wins.
-- Added InsertBool() and GetBool() to the packet buffer class. These functions correctly translate VB boolean values (-1/0) to values used by Battle.net (1/0)
+- Added `InsertBool()` and `GetBool()` to the packet buffer class. These functions correctly translate VB boolean values (-1/0) to values used by Battle.net (1/0)
 - Added an option to kick users for saying a banned phrase.
 - Added an option to kick users for violating channel quiet time.
 - Added ping bans, which ban users with a ping exceeding the set level. Added the /pingban command to facilitate this.
@@ -31,13 +31,13 @@
 - The auto-complete postfix is now only applied for the first word typed in the input box.
 - Fixed text becoming black when changing chat font or size.
 - BotVars added:
-    - BotVars.LastChannel - channel previously in; cleared on disconnect
+    - `BotVars.LastChannel` - channel previously in; cleared on disconnect
 - SSC added functions:
-    - CreateKeyDecoder() As clsKeyDecoder - object allowing key decoding (same new object used internally)
-    - GetAllFonts() As String() - array of installed fonts
-    - Clipboard() as VB.Clipboard - system clipboard access
-    - TwipsPerPixelX() As Single - for script UI conversions
-    - TwipsPerPixelY() As Single - for script UI conversions
-    - ScreenWidth() As Single - for script UI
-    - ScreenHeight() As Single - for script UI
+    - `CreateKeyDecoder() As clsKeyDecoder` - object allowing key decoding (same new object used internally)
+    - `GetAllFonts() As String()` - array of installed fonts
+    - `Clipboard() as VB.Clipboard` - system clipboard access
+    - `TwipsPerPixelX() As Single` - for script UI conversions
+    - `TwipsPerPixelY() As Single` - for script UI conversions
+    - `ScreenWidth() As Single` - for script UI
+    - `ScreenHeight() As Single` - for script UI
 - Using new installer (NSI) since old system doesn't work on modern VS2013/2015 or VB6... It's kinda thrown together though and may have bugs (please test clean install).
