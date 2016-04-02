@@ -1,4 +1,5 @@
 [Installer Download](http://www.stealthbot.net/sb/Development/488/StealthBotSetup.exe)
+
 [ZIP Download](http://www.stealthbot.net/sb/Development/488/StealthBot-v2.7_Build-488.zip)
 
 - Updated help menu item labels and button text.
