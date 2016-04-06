@@ -1,6 +1,5 @@
 ## Bugs
 - Overflow in frmChat.AddQ(), probably caused by GetTickCount().
-- Database manager: change color of check mark in group box, or come up with a new indicator
 - Command manager: crash when deleting a command from a script that no longer exists.
 - redundant messages shown when /who'ing a restricted channel
 
@@ -14,4 +13,5 @@
 ## Internal
 - make a function to get console access, or make console access a static object instead of building it every time
 - stop using the old udtDatabase type and switch to clsDBEntryObj for the database
+- clean up: modBNCS (clsBNCS like clsMCPHandler?), modBNLS (clsBNLS?), modWar3Clan (merge into clsClanPacketHandler?), clsFriendlistHandler (packet buffer?)
 
