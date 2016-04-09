@@ -1,4 +1,4 @@
-[Installer Download](http://www.stealthbot.net/sb/Development/488/StealthBotSetup.exe)
+[Installer Download](http://www.stealthbot.net/sb/Development/488/StealthBotSetup.msi)
 
 [ZIP Download](http://www.stealthbot.net/sb/Development/488/StealthBot-v2.7_Build-488.zip)
 
