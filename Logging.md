@@ -11,7 +11,13 @@
 | Debug | - | - | - | - | X |
 | Scripts | - | - | - | - | - |
 
-## Logging Types
+* Daily master: the current format for most of the bot's logging. One file for each day, shared between all log types.
+* Master: a single file shared between all log types. (such as the current master.txt)
+* Daily ISO: one file for each day, unique to each log type
+* ISO: a single file unique to each log type
+* Temporary: one log file, unique for each log type. Old data is deleted when the bot starts.
+
+## Log Format
 * Text
 * HTML
 * XML
