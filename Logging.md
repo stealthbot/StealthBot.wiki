@@ -21,3 +21,18 @@
 * Text
 * HTML
 * XML
+
+## File Structure
+* Logs
+  * master
+    * 4-8-2016.log
+    * 4-9-2016.log
+    * 4-10-2016.log
+  * chat
+    * 4-8-2016.log
+    * 4-9-2016.log
+    * 4-10-2016.log
+  * master.log
+  * packets-temp.log
+  * debug-temp.log
+ 
