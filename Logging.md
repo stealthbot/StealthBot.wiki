@@ -1,3 +1,5 @@
+This page describes the plan for a future logging system.
+
 ## Matrix
 
 | Type | Daily Master | Master | Daily ISO | ISO | Temporary |
