@@ -33,7 +33,7 @@ System files are stored in /Installer/Components. This is not automatic, so if y
 Warden.dll requires the Microsoft Visual C Runtime to be installed. This is done through [Merge Modules](https://msdn.microsoft.com/en-us/library/windows/desktop/aa369820(v=vs.85).aspx). The modules used in this project are stored in the /Installer/Modules directory.
 
 ## Compiling
-To compile the project, first make sure the version numbers align with the release. To do this, go to Project -> StealthBotInstaller Properties. On the product information tab, make sure the "Version" field has the correct version and build number. Example: 2.7.1.489. You must also update the "product code" for each new release. **DO NOT CHANGE THE UPGRADE CODE!**
+To compile the project, first make sure the version numbers align with the release. To do this, go to Project -> StealthBotInstaller Properties. On the product information tab, make sure the "Version" field has the correct version and build number. Example: 2.7.1.489. You must also update the "product code" for each new release. **DO NOT CHANGE THE UPGRADE CODE!** More on the product and upgrade codes can be found [here](https://blogs.msdn.microsoft.com/pusu/2009/06/10/what-are-upgrade-product-and-package-codes-used-for/).
 
 Once all of this is done, check each of the install locations for any wayward files, and make sure there are no files with paths unique to your system (they should all be relative to the repo, not absolute to Program Files, System32, or anywhere else). Also make sure there are no critically pending tasks (identified by an ! in the left-most column in the task list). 
 
