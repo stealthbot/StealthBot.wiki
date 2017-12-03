@@ -14,69 +14,79 @@ This file is divided into several sections for different types of settings:
 * **FilePaths**: overrides the directory to search for bot files in
 
 ## Settings Explained
-| Section | Key | Description | Type | Notes |
-| ------- | --- | ----------- | ---- | ----- |
-| Main | ConfigVersion | Config format version | Long | DO NOT MODIFY |
-| Main | DisableNews | Disables the StealthBot news and update checking | Boolean |  |
-| Client | Username | The bot's classic Battle.net username | String | Does not include namespace (#Azeroth, #USEast, etc) |
-| Client | Password | The bot accounts password | String | This is stored in plain text. It is case-insensitive to be compatible with the official game clients unless the _Emulation\UseLowerCasePassword_ setting is set to False. |
-| Client | CdKey | A CD key for the base game (non-expansion) of the game set in _Client\Game_. | String | This is stored in plain text and can be saved to and retrieved from the CD key manager. |
-| Client | ExpKey | A CD key for the expansion pack of the chosen game. | String | This is only required if using a game with an expansion. See: _Client\CdKey_ |
-| Client | UseSpawn | Set to true to use the spawn system. | Boolean | Only available when _Client\Game_ is set to STAR, JSTR, or W2BN. |
-| Client | Game | The game code that the bot should connect with. | String | Must be exactly 4 characters. |
-| Client | Server | The Battle.net server that the bot should connect to. | String | |
-| Client | HomeChannel | The channel for the bot to automatically join. | String | If this is left blank, the bot will join the default channel for its game, as determined by the server. |
-| Client | AutoConnect | Automatically connects the bot after starting. | Boolean | |
-| Client | UseD2Realms | Allows the bot to login to a Diablo 2 realm character. | Boolean | If this is set to False, Open Battle.net will be used. |
-| Client | UseBNLS | Uses a 3rd party server to assist with the login process. | Boolean | If this is set to False, you will be required to have the hash files for the chosen game in your bots folder. |
-| Client | BNLSServer | The BNLS server to use. | String | Only used if _Client\UseBNLS_ is set to True. |
-| Client | UseBNLSFinder | Automatically finds a BNLS server to connect to. | Boolean | Only used if _Client\UseBNLS_ is set to True. |
-| Client | BNLSFinderSource | Overrides the source of BNLS servers used by the BNLS finder. | String | If left blank, the StealthBot.net finder service will be used. |
-| Client | UseProxy | Enables the use of a SOCKS proxy to connect to the Battle.net server. | Boolean | |
-| Client | ProxyIP | The IP address or hostname of the proxy server to connect through. | String | |
-| Client | ProxyPort | The remote port on the proxy to connect to. | Long | |
-| Client | ProxyType | The type of proxy to use. | String | Can be either "SOCKS4" or "SOCKS5". |
-| Client | ProxyServerResolve | Asks the proxy server to resolve the servers hostname. | Boolean | |
-| Client | ProxyUsername | The username to use to authenticate the proxy server. | String | |
-| Client | ProxyPassword | The password to use when authenticating to the proxy server. | String | |
-| Client | ProxyBNLS | Uses the proxy to connect to the BNLS server. | Boolean | |
-| Client | ProxyMCP | Uses the proxy to connect to the Diablo 2 realm server. | Boolean | |
-| Client | AccountMode | The default action to take when logging into the account. | String | This setting is controlled by the Account Manager (Bot -> Account Manager). |
-| Client | ManageOnAccountError | Opens the command manager if an error occurs while logging in. | Boolean | |
-| Client | NewPassword | The password to change your account to. | String | |
-| Features | UseBackupChannel | Joins a backup channel should the bot be kicked or banned from a channel. | Boolean | |
-| Features | BackupChannel | The channel to join when kicked or banned. | String | |
-| Features | ReconnectType | The timing strategy to use when reconnecting. | Long | 0 = disabled, 1 = static delay, 2 = delay * try |
-| Features | ReconnectDelay | The initial delay to use when reconnecting using Type 1 or 2. | Long | ?? units ?? |
-| Features | ReconnectDelayMax | The maximum time to wait when reconnecting using Type 2. | Long | ?? units ?? |
-| Features | BotMail | Allows bot users to leave messages for other users. | Boolean | |
-| Features | ProfileAmp | Automatically updates the bot account's profile with Now Playing information from a local media player. | Boolean | |
-| Features | VoidView | Allows the bot to see users in the channel "The Void". | Boolean | May cause lag. |
-| Features | GreetMessage | Enables a message to be sent to users when they join the bot's channel. | Boolean | |
-| Features | GreetMessageText | The message to send to joining users. | String | |
-| Features | WhisperGreet | Uses the /whisper system to send greet messages. | Boolean | |
-| Features | IdleMessage | Sends a customizable message at a set interval. | Boolean | |
-| Features | IdleText | The text to send with the idle message. | String | |
-| Features | IdleDelay | The interval to send idle messages. | Long | ?? units ?? |
-| Features | IdleType | The type of idle message to use. | String | Accepted values: msg, uptime, mp3, quote |
-| Features | Trigger | The string used to identify commands. | String | This trigger is required before a command to identify it. Can be multiple characters. |
-| Features | BotOwner | The account to give full access to the bot to. | String | Set this as the bot sees it, including namespaces (#Azeroth, #USEast, etc). This user will be given rank 200. |
-| Features | ChatFilters | Reduces spam in the chat window. | Boolean | |
-| Features | WhisperWindows | Separates whispers into individual, IM-style windows. | Boolean | |
-| Features | WhisperCommands | Whispers command replies to users. | Boolean | |
-| Features | ChatDelay | The delay to use when combining chat events. | Long | |
-| Features | MediaPlayer | The name of the media player to use. | String | |
-| Features | PlayerPath | The path to the media player executable. | String | |
-| Features | AllowMP3 | Enables commands for controlling a the media player. | Boolean | |
-| Features | NameAutoComplete | Enables tab-auto-completion of usernames from the chat window. | Boolean | |
-| Features | AutoCompletePostfix | The string to append to the username when using auto-complete. | String | |
-| Features | CaseSensitiveFlags | Differentiates between flag D and flag d in the user database. | Boolean | |
-| Features | MultiLinePostfix | Specifies the string that is appended to a line that exceeds the maximum character limit for a message. | String | The entire message will still be sent, it will just be broken up into several messages, with this value at the end of each line before the last. |
-| Features | FriendsListTab | Enables the friends list tab and friend tracking. | Boolean | |
-| Features | RealmAutoChooseServer | The name or index of the preferred D2 realm server to connect to. | String | |
-| Features | RealmAutoChooseCharacter | The name of index of the preferred D2 realm character to login as. | String | |
-| Features | RealmAutoChooseDelay | The time to wait before automatically choosing a realm character. | Long | ?? units ??
- |
+(WIP)
+### Main
+| Key | Description | Type |
+| --- | ----------- | ---- |
+| ConfigVersion | Config format version | Long |
+| DisableNews | Disables the StealthBot news and update checking | Boolean |
+
+### Client
+| Key | Description | Type |
+| --- | ----------- | ---- |
+| Username | The bot's classic Battle.net username | String |
+| Password | The bot accounts password | String |
+| CdKey | A CD key for the base game (non-expansion) of the game set in _Client\Game_. | String |
+| ExpKey | A CD key for the expansion pack of the chosen game. | String |
+| UseSpawn | Set to true to use the spawn system. | Boolean |
+| Game | The game code that the bot should connect with. | String |
+| Server | The Battle.net server that the bot should connect to. | String |
+| HomeChannel | The channel for the bot to automatically join. | String |
+| AutoConnect | Automatically connects the bot after starting. | Boolean |
+| UseD2Realms | Allows the bot to login to a Diablo 2 realm character. | Boolean |
+| UseBNLS | Uses a 3rd party server to assist with the login process. | Boolean |
+| BNLSServer | The BNLS server to use. | String |
+| UseBNLSFinder | Automatically finds a BNLS server to connect to. | Boolean |
+| BNLSFinderSource | Overrides the source of BNLS servers used by the BNLS finder. | String |
+| UseProxy | Enables the use of a SOCKS proxy to connect to the Battle.net server. | Boolean |
+| ProxyIP | The IP address or hostname of the proxy server to connect through. | String |
+| ProxyPort | The remote port on the proxy to connect to. | Long |
+| ProxyType | The type of proxy to use. | String |
+| ProxyServerResolve | Asks the proxy server to resolve the servers hostname. | Boolean |
+| ProxyUsername | The username to use to authenticate the proxy server. | String |
+| ProxyPassword | The password to use when authenticating to the proxy server. | String |
+| ProxyBNLS | Uses the proxy to connect to the BNLS server. | Boolean |
+| ProxyMCP | Uses the proxy to connect to the Diablo 2 realm server. | Boolean |
+| AccountMode | The default action to take when logging into the account. | String |
+| ManageOnAccountError | Opens the command manager if an error occurs while logging in. | Boolean |
+| NewPassword | The password to change your account to. | String |
+
+### Features
+| Key | Description | Type |
+| --- | ----------- | ---- |
+| UseBackupChannel | Joins a backup channel should the bot be kicked or banned from a channel. | Boolean |
+| BackupChannel | The channel to join when kicked or banned. | String |
+| ReconnectType | The timing strategy to use when reconnecting. | Long |
+| ReconnectDelay | The initial delay to use when reconnecting using Type 1 or 2. | Long |
+| ReconnectDelayMax | The maximum time to wait when reconnecting using Type 2. | Long |
+| BotMail | Allows bot users to leave messages for other users. | Boolean |
+| ProfileAmp | Automatically updates the bot account's profile with Now Playing information from a local media player. | Boolean |
+| VoidView | Allows the bot to see users in the channel "The Void". | Boolean |
+| GreetMessage | Enables a message to be sent to users when they join the bot's channel. | Boolean |
+| GreetMessageText | The message to send to joining users. | String |
+| WhisperGreet | Uses the /whisper system to send greet messages. | Boolean |
+| IdleMessage | Sends a customizable message at a set interval. | Boolean |
+| IdleText | The text to send with the idle message. | String |
+| IdleDelay | The interval to send idle messages. | Long |
+| IdleType | The type of idle message to use. | String |
+| Trigger | The string used to identify commands. | String |
+| BotOwner | The account to give full access to the bot to. | String |
+| ChatFilters | Reduces spam in the chat window. | Boolean |
+| WhisperWindows | Separates whispers into individual, IM-style windows. | Boolean |
+| WhisperCommands | Whispers command replies to users. | Boolean |
+| ChatDelay | The delay to use when combining chat events. | Long |
+| MediaPlayer | The name of the media player to use. | String |
+| PlayerPath | The path to the media player executable. | String |
+| AllowMP3 | Enables commands for controlling a the media player. | Boolean |
+| NameAutoComplete | Enables tab-auto-completion of usernames from the chat window. | Boolean |
+| AutoCompletePostfix | The string to append to the username when using auto-complete. | String |
+| CaseSensitiveFlags | Differentiates between flag D and flag d in the user database. | Boolean |
+| MultiLinePostfix | Specifies the string that is appended to a line that exceeds the maximum character limit for a message. | String |
+| FriendsListTab | Enables the friends list tab and friend tracking. | Boolean |
+| RealmAutoChooseServer | The name or index of the preferred D2 realm server to connect to. | String |
+| RealmAutoChooseCharacter | The name of index of the preferred D2 realm character to login as. | String |
+| RealmAutoChooseDelay | The time to wait before automatically choosing a realm character. | Long |
+
 
 ## In the code
 ### Adding a new setting
