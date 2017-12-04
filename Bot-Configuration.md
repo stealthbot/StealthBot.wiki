@@ -87,6 +87,34 @@ This file is divided into several sections for different types of settings:
 | RealmAutoChooseCharacter | The name of index of the preferred D2 realm character to login as. | String |
 | RealmAutoChooseDelay | The time to wait before automatically choosing a realm character. | Long |
 
+### Moderation
+| Key | Description | Type |
+| --- | ----------- | ---- |
+| BanEvasion | Enables ban evasion enforcement | Boolean |
+| PhraseBans | Enables phrase banning | Boolean |
+| PhraseKick | Kicks instead of bans for phrase violations | Boolean |
+| LevelBanW3 | Sets the minimum WarCraft 3 level required to join the channel. | Long |
+| LevelBanD2 | Sets the minimum Diablo 2 character level required to join the channel. | Long |
+| LevelBanMessage | The message sent when banning a user because of not meeting the level requirements. | String |
+| PeonBan | Bans WarCraft 3 peons. | Boolean |
+| KickOnYell | Kicks users for typing in all capital letters. | Boolean |
+| ShitlistGroup | The default usergroup to add people to when using the /shitadd command. | String |
+| TagbansGroup | The default usergroup to add people to when using the /tagadd command. | String |
+| SafelistGroup | The default usergroup to add people to when using the /safeadd command. | String |
+| RetainOldBans | Retains a list of banned users across channel joins (for Ban Evasion). | Boolean |
+| StoreAllBans | Stores bans done by other channel operators (for Ban Evasion). | Boolean |
+| ProtectMessage | The message used when channel protection is enabled. | Boolean |
+| RemoveIdleUsers | Bans users that have not been active in the channel. | Boolean |
+| IdleBanDelay | The time that a user must be idle before being banned. | Long |
+| KickIdleUsers | Kicks idle users instead of banning them. | Boolean |
+| IPBans | Bans squelched users. | Boolean |
+| UDPBan | Bans users with a UDP lag plug. | Boolean |
+| AutoSafelistLevel | The minimum rank required for a user to be automatically safelisted. | Long |
+| ChannelProtection | Bans non-safelisted users from the channel. | Boolean |
+| QuietTime | Bans non-safelisted users that talk in the channel. | Boolean |
+| QuietTimeKick | Kicks non-safelisted users that talk in the channel. | Boolean |
+| PingBan | Bans users with a ping higher than a set value. | Boolean |
+| PingBanLevel | The maximum allowed ping before a user is banned. | Long |
 
 ## In the code
 ### Adding a new setting
