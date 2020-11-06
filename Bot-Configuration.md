@@ -16,6 +16,40 @@ This file is divided into several sections for different types of settings:
 ## Settings Explained
 (WIP)
 ### Main
+General purpose settings.
+
+| Key | Type | Default | Description |
+| --- | ---- | ------- | ----------- |
+| ConfigVersion | Long | 6 | Config format version. Only 5 and 6 are supported. Version 5 will be upgraded to 6 automatically. |
+| DisableNews | Bool | False | If TRUE, disables the fetching and display of news and updates from StealthBot.net. |
+
+### Client
+Defines network client behavior.
+| Key | Type | Default | Description |
+| --- | ---- | ------- | ----------- |
+| Username | String |  | Name of the Battle.net account to login with. Names longer than 15 characters can be truncated by the server. Only certain characters are allowed. |
+| Password | String |  | Password for the account being logged into. Due to Blizzard's implementation this is not case-sensitive.<br>(this behavior can be overriden with Emulation\LowerCasePassword) |
+| CdKey | String |  | The 13, 16, or 26 digit product key associated with your selected game's base product. |
+| ExpKey | String |  | The 13, 16, or 26 digit product key associated with your selected game's expansion product. |
+| Spawn | Bool | False | If TRUE, the bot will attempt to authenticate as a "spawn" client. (STAR, JSTR, and W2BN only) |
+| Game | String | STAR | The 4-digit product code associated with the game to be emulated. Supported products:<br><ul><li>STAR: StarCraft</li><li>SEXP: StarCraft Broodwar</li><li>W2BN: WarCraft 2: Battle.net Edition</li><li>D2DV: Diablo 2</li><li>D2XP: Diablo 2: Lord of Destruction</li><li>WAR3: WarCraft 3: Reign of Chaos</li><li>W3XP: WarCraft 3: The Frozen Throne</li><li>DSHR: Diablo Shareware</li><li>DRTL: Diablo Retail</li><li>SSHR: StarCraft Shareware</li><li>JSTR: Japanese StarCraft</li> |
+| Server | String | useast.battle.net | The hostname or IP of the Battle.net server to connect to. |
+| HomeChannel | String |  | Name of the channel to automatically join once the bot enters chat. |
+| AutoConnect | Bool | False | Automatically connects the bot when it's opened. |
+| UseRealm | Bool | False | Attempts to join a Diablo 2 realm (D2DV/D2XP only) |
+| UseBNLS | Bool | True | Uses a special server to assist the bot in connecting. If this is disabled then you will need the hash files for the game you are attempting to connect with placed in their appropriate location in your bot folder. |
+| BNLSServer | String |  | The hostname or IP of the BNLS server to connect to. |
+| UseBNLSFinder | Bool | True | Finds an available BNLS server from a pool of recommended servers. |
+| BNLSFinderSource | String |  | Overrides the location where BNLS servers are found. |
+| UseProxy | Bool | False | If TRUE, attempts to connect to Battle.net through a configured SOCKS4 or SOCKS5 proxy.<br>(see Client\ProxyIP, Client\ProxyPort, and Client\ProxyType) |
+|  |  |  |  |
+|  |  |  |  |
+|  |  |  |  |
+|  |  |  |  |
+|  |  |  |  |
+
+
+### Main
 | Key | Description | Type |
 | --- | ----------- | ---- |
 | ConfigVersion | Config format version | Long |
