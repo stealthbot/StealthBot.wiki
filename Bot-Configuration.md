@@ -32,7 +32,7 @@ Defines network client behavior.
 | CdKey | String |  | The 13, 16, or 26 digit product key associated with your selected game's base product. |
 | ExpKey | String |  | The 13, 16, or 26 digit product key associated with your selected game's expansion product. |
 | Spawn | Bool | False | If TRUE, the bot will attempt to authenticate as a "spawn" client. (STAR, JSTR, and W2BN only) |
-| Game | String | STAR | The 4-digit product code associated with the game to be emulated. Supported products:<br><ul><li>STAR: StarCraft</li><li>SEXP: StarCraft Broodwar</li><li>W2BN: WarCraft 2: Battle.net Edition</li><li>D2DV: Diablo 2</li><li>D2XP: Diablo 2: Lord of Destruction</li><li>WAR3: WarCraft 3: Reign of Chaos</li><li>W3XP: WarCraft 3: The Frozen Throne</li><li>DSHR: Diablo Shareware</li><li>DRTL: Diablo Retail</li><li>SSHR: StarCraft Shareware</li><li>JSTR: Japanese StarCraft</li> |
+| Game | String | STAR | The 4-digit product code associated with the game to be emulated. Supported products:<br><ul><li>STAR: StarCraft</li><li>SEXP: StarCraft Broodwar</li><li>W2BN: WarCraft 2: Battle.net Edition</li><li>D2DV: Diablo 2</li><li>D2XP: Diablo 2: Lord of Destruction</li><li>WAR3: WarCraft 3: Reign of Chaos</li><li>W3XP: WarCraft 3: The Frozen Throne</li><li>DSHR: Diablo Shareware</li><li>DRTL: Diablo Retail</li><li>SSHR: StarCraft Shareware</li><li>JSTR: Japanese StarCraft</li></ul> |
 | Server | String | useast.battle.net | The hostname or IP of the Battle.net server to connect to. |
 | HomeChannel | String |  | Name of the channel to automatically join once the bot enters chat. |
 | AutoConnect | Bool | False | Automatically connects the bot when it's opened. |
@@ -42,113 +42,95 @@ Defines network client behavior.
 | UseBNLSFinder | Bool | True | Finds an available BNLS server from a pool of recommended servers. |
 | BNLSFinderSource | String |  | Overrides the location where BNLS servers are found. |
 | UseProxy | Bool | False | If TRUE, attempts to connect to Battle.net through a configured SOCKS4 or SOCKS5 proxy.<br>(see Client\ProxyIP, Client\ProxyPort, and Client\ProxyType) |
-|  |  |  |  |
-|  |  |  |  |
-|  |  |  |  |
-|  |  |  |  |
-|  |  |  |  |
-
-
-### Main
-| Key | Description | Type |
-| --- | ----------- | ---- |
-| ConfigVersion | Config format version | Long |
-| DisableNews | Disables the StealthBot news and update checking | Boolean |
-
-### Client
-| Key | Description | Type |
-| --- | ----------- | ---- |
-| Username | The bot's classic Battle.net username | String |
-| Password | The bot accounts password | String |
-| CdKey | A CD key for the base game (non-expansion) of the game set in _Client\Game_. | String |
-| ExpKey | A CD key for the expansion pack of the chosen game. | String |
-| UseSpawn | Set to true to use the spawn system. | Boolean |
-| Game | The game code that the bot should connect with. | String |
-| Server | The Battle.net server that the bot should connect to. | String |
-| HomeChannel | The channel for the bot to automatically join. | String |
-| AutoConnect | Automatically connects the bot after starting. | Boolean |
-| UseD2Realms | Allows the bot to login to a Diablo 2 realm character. | Boolean |
-| UseBNLS | Uses a 3rd party server to assist with the login process. | Boolean |
-| BNLSServer | The BNLS server to use. | String |
-| UseBNLSFinder | Automatically finds a BNLS server to connect to. | Boolean |
-| BNLSFinderSource | Overrides the source of BNLS servers used by the BNLS finder. | String |
-| UseProxy | Enables the use of a SOCKS proxy to connect to the Battle.net server. | Boolean |
-| ProxyIP | The IP address or hostname of the proxy server to connect through. | String |
-| ProxyPort | The remote port on the proxy to connect to. | Long |
-| ProxyType | The type of proxy to use. | String |
-| ProxyServerResolve | Asks the proxy server to resolve the servers hostname. | Boolean |
-| ProxyUsername | The username to use to authenticate the proxy server. | String |
-| ProxyPassword | The password to use when authenticating to the proxy server. | String |
-| ProxyBNLS | Uses the proxy to connect to the BNLS server. | Boolean |
-| ProxyMCP | Uses the proxy to connect to the Diablo 2 realm server. | Boolean |
-| AccountMode | The default action to take when logging into the account. | String |
-| ManageOnAccountError | Opens the command manager if an error occurs while logging in. | Boolean |
-| NewPassword | The password to change your account to. | String |
+| ProxyIP | String | 127.0.0.1 | The IP address of the proxy to connect through. |
+| ProxyPort | Long | 1080 | The port number on the proxy IP to connect to. 1-65535 |
+| ProxyType | String | SOCKS4 | Controls the type of proxy used. Can be 'SOCKS4' or 'SOCKS5'. |
+| ProxyServerResolve | Bool | False | If TRUE, resolves the Battle.net server IP on the proxy rather than the local system. |
+| ProxyUsername | String |  | Username used for authenticating to the proxy (SOCKS5 only) |
+| ProxyPassword | String |  | Password for authenticated to the proxy (SOCKS5 only) |
+| ProxyBNLS | Bool | False | Uses the configured proxy for the connection to BNLS. |
+| ProxyMCP | Bool | True | Uses the configured proxy for the connection to the Diablo 2 realm. |
+| AccountMode | String | LOGON | Controls account actions taken during login.<ul><li>LOGON: Login to the account (default)</li><li>CREATE: Create an account without first attempting to login.</li><li>CHANGEPASS: Changes the account password to the value in Client\NewPassword</li><li>RESETPASS: Requests your password to be reset. Prompts you to enter an email address unless Emulation\RegisterEmailDefault is set.</li><li>CHANGEEMAIL: Requests your email address to be changed. Prompts you to enter an email unless Emulation\RegisterEmailDefault and Emulation\RegisterEmailChange are set.</li></ul> |
+| ManageOnAccountError | Bool | True | If TRUE, opens the account manager when an error occurs while logging in. |
+| NewPassword | String |  | The new password to set when Client\AccountMode is "CHANGEPASS". |
 
 ### Features
-| Key | Description | Type |
-| --- | ----------- | ---- |
-| UseBackupChannel | Joins a backup channel should the bot be kicked or banned from a channel. | Boolean |
-| BackupChannel | The channel to join when kicked or banned. | String |
-| ReconnectType | The timing strategy to use when reconnecting. | Long |
-| ReconnectDelay | The initial delay to use when reconnecting using Type 1 or 2. | Long |
-| ReconnectDelayMax | The maximum time to wait when reconnecting using Type 2. | Long |
-| BotMail | Allows bot users to leave messages for other users. | Boolean |
-| ProfileAmp | Automatically updates the bot account's profile with Now Playing information from a local media player. | Boolean |
-| VoidView | Allows the bot to see users in the channel "The Void". | Boolean |
-| GreetMessage | Enables a message to be sent to users when they join the bot's channel. | Boolean |
-| GreetMessageText | The message to send to joining users. | String |
-| WhisperGreet | Uses the /whisper system to send greet messages. | Boolean |
-| IdleMessage | Sends a customizable message at a set interval. | Boolean |
-| IdleText | The text to send with the idle message. | String |
-| IdleDelay | The interval to send idle messages. | Long |
-| IdleType | The type of idle message to use. | String |
-| Trigger | The string used to identify commands. | String |
-| BotOwner | The account to give full access to the bot to. | String |
-| ChatFilters | Reduces spam in the chat window. | Boolean |
-| WhisperWindows | Separates whispers into individual, IM-style windows. | Boolean |
-| WhisperCommands | Whispers command replies to users. | Boolean |
-| ChatDelay | The delay to use when combining chat events. | Long |
-| MediaPlayer | The name of the media player to use. | String |
-| PlayerPath | The path to the media player executable. | String |
-| AllowMP3 | Enables commands for controlling a the media player. | Boolean |
-| NameAutoComplete | Enables tab-auto-completion of usernames from the chat window. | Boolean |
-| AutoCompletePostfix | The string to append to the username when using auto-complete. | String |
-| CaseSensitiveFlags | Differentiates between flag D and flag d in the user database. | Boolean |
-| MultiLinePostfix | Specifies the string that is appended to a line that exceeds the maximum character limit for a message. | String |
-| FriendsListTab | Enables the friends list tab and friend tracking. | Boolean |
-| RealmAutoChooseServer | The name or index of the preferred D2 realm server to connect to. | String |
-| RealmAutoChooseCharacter | The name of index of the preferred D2 realm character to login as. | String |
-| RealmAutoChooseDelay | The time to wait before automatically choosing a realm character. | Long |
+General bot and automation features.
+| Key | Type | Default | Description |
+| --- | ---- | ------- | ----------- |
+| UseBackupChannel | Bool | False | If TRUE, automatically joins a backup channel when kicked. |
+| BackupChannel | String |  | The channel to join when kicked if Features\UseBackupChannel is TRUE. |
+| ReconnectType | Long  | 2 | Controls behavior when the bot is disconnected from Battle.net.<br><ul><li>0: do not reconnect</li><li>1: reconnect on a fixed timer</li><li>2: reconnect on a timer with an increasing delay for each attempt</li></ul> |
+| ReconnectDelay | Long | 300 | The base number of seconds between reconnect attempts (type 1 and 2) |
+| ReconnectDelayMax | Long | 3600 | The maximum number of seconds between reconnect attempts (type 2 only) |
+| BotMail | Bool | True | If TRUE, allows users to leave messages for each other that will be sent when they next join the channel or check their mail. |
+| ProfileAmp | Bool | False | If TRUE, regularly updates the bot's profile with the currently playing track from a configured media player. |
+| VoidView | Bool | False | If TRUE, sends periodic /unignore commands when in a channel with SILENT flags to attempt to detect other users. May not always work. |
+| GreetMessage | Bool | False | Sends a message to users when they join the channel. See Features\GreetMessageText. |
+| GreetMessageText | String |  | The message to send users who join the channel when Features\GreetMessage is enabled. Supports some variables:<ul><li>%user: the user's name</li><li>%ping: the user's ping</li><li>%mail: number of unread bot mail messages the user has (Features\BotMail must be enabled)</li><li>%r: the user's rank in the user database</li><li>%f: the user's flags in the user database</li><li>%chan: name of the current channel</li><li>%me: bot's username</li><li>%ver: bot's version</li><li>%botup: the bot's current uptime</li><li>$cpuup: the bot's system uptime</li><li>%mp3: the name of the song currently being played by the bot's media player (see Features\MediaPlayer)</li><li>%quote: a random quote from the bot's quote list</li><li>%rnd: the name of a random person in the channel</li><li>%bc: the number of people on the bot's internal ban list</li><li>%t: the current time</li><li>%d: the current date</li></ul> |
+| WhisperGreet | Bool | False | If TRUE, greet messages will be whispered to the user instead of posted publicly. |
+| IdleMessage | Bool | False | Sends a pre-configured message at a fixed interval. See Features\IdleText, Features\IdleDelay, Features\IdleType |
+| IdleText | String |  | The text to send when Features\IdleMessage is enabled. Supports some variables:<ul><li>%chan: name of the current channel</li><li>%me: bot's username</li><li>%ver: bot's version</li><li>%botup: the bot's current uptime</li><li>$cpuup: the bot's system uptime</li><li>%mp3: the name of the song currently being played by the bot's media player (see Features\MediaPlayer)</li><li>%quote: a random quote from the bot's quote list</li><li>%rnd: the name of a random person in the channel</li><li>%bc: the number of people on the bot's internal ban list</li><li>%t: the current time</li><li>%d: the current date</li></ul> |
+| IdleDelay | Long | 12 | Number of minutes between idle messages. |
+| IdleType | String | msg | The type of idle message to send. No value will use "msg".<ul><li>msg: sends a pre-configured message</li><li>uptime: sends the bot's current uptime</li><li>mp3: sends the name of the currently playing song from the bot's media player (see Features\MediaPlayer)</li><li>quote: sends a random quote from the bot's quote file</li></ul> |
+| Trigger | String | {.} | The string used to access bot commands. Should be encapsulated in curly brackets {}. Can be >1 character in length. |
+| BotOwner | String |  | The name of another user that will be given complete control over the bot. Automatically assigns database rank 200. |
+| ChatFilters | Bool | True | If TRUE, enables the blocking of users and messages as well as the combining of related chat events. See also Features\ChatDelay. |
+| WhisperWindows | Bool | False | If TRUE, separates whisper conversations into separate windows for each user. |
+| WhisperCommands | Bool | False | If TRUE, command responses will be whispered back even when a command is used in the channel. |
+| ChatDelay | Long | 500 | The time in milliseconds in which related chat events should be combined. |
+| MediaPlayer | String | Winamp | The name of the media player to use with music-related commands. Can be Winamp or iTunes. |
+| PlayerPath | String |  | The path to the EXE of the media player. If not set it will be detected automatically. |
+| AllowMP3 | Bool | True | If TRUE, allows the use of music-related commands and functionality. |
+| NameAutoComplete | Bool | True | If TRUE, pressing TAB while typing a username in the send box will attempt to auto-complete that name from the names in the current channel. |
+| AutoCompletePostfix | String | {,} | A string to be appended after a name when TAB auto-complete is used. Should be encapsulated in curly brackets {}. A space will automatically be added after this value. |
+| CaseSensitiveFlags | Bool | True | If TRUE, flags in the user database will be case sensitive (flag 'D' will be different from flag 'd') |
+| MultiLinePostfix | Long | { [more]} | A string to be appended to any lines from messages that are split up for being too long. Should be encapsulated in curly brackets {}. See also Emulation\MaxMessageLength |
+| FriendsListTab | Bool | True | If FALSE, disables the friends list tab and automatic tracking of friend status. |
+| RealmAutoChooseServer | String |  | If set, automatically joins a realm with the given name or index (D2DV/D2XP only). Client\UseRealm must be enabled. |
+| RealmAutoChooseCharacter | String |  | If set, automatically selects the character with the given name or index (D2DV/D2XP only). Client\UseRealm must be enabled. |
+| RealmAutoChooseDelay | Long | 30 | The number of seconds before automatically choosing a realm character.<ul><li>-1: disables automatic choosing</li><li>0: immediately chooses without showing the character selection screen</li></ul>(D2DV/D2XP only) Client\UseRealm must be enabled and Features\RealmAutoChooseCharacter must be set. |
 
 ### Moderation
-| Key | Description | Type |
-| --- | ----------- | ---- |
-| BanEvasion | Enables ban evasion enforcement | Boolean |
-| PhraseBans | Enables phrase banning | Boolean |
-| PhraseKick | Kicks instead of bans for phrase violations | Boolean |
-| LevelBanW3 | Sets the minimum WarCraft 3 level required to join the channel. | Long |
-| LevelBanD2 | Sets the minimum Diablo 2 character level required to join the channel. | Long |
-| LevelBanMessage | The message sent when banning a user because of not meeting the level requirements. | String |
-| PeonBan | Bans WarCraft 3 peons. | Boolean |
-| KickOnYell | Kicks users for typing in all capital letters. | Boolean |
-| ShitlistGroup | The default usergroup to add people to when using the /shitadd command. | String |
-| TagbansGroup | The default usergroup to add people to when using the /tagadd command. | String |
-| SafelistGroup | The default usergroup to add people to when using the /safeadd command. | String |
-| RetainOldBans | Retains a list of banned users across channel joins (for Ban Evasion). | Boolean |
-| StoreAllBans | Stores bans done by other channel operators (for Ban Evasion). | Boolean |
-| ProtectMessage | The message used when channel protection is enabled. | Boolean |
-| RemoveIdleUsers | Bans users that have not been active in the channel. | Boolean |
-| IdleBanDelay | The time that a user must be idle before being banned. | Long |
-| KickIdleUsers | Kicks idle users instead of banning them. | Boolean |
-| IPBans | Bans squelched users. | Boolean |
-| UDPBan | Bans users with a UDP lag plug. | Boolean |
-| AutoSafelistLevel | The minimum rank required for a user to be automatically safelisted. | Long |
-| ChannelProtection | Bans non-safelisted users from the channel. | Boolean |
-| QuietTime | Bans non-safelisted users that talk in the channel. | Boolean |
-| QuietTimeKick | Kicks non-safelisted users that talk in the channel. | Boolean |
-| PingBan | Bans users with a ping higher than a set value. | Boolean |
-| PingBanLevel | The maximum allowed ping before a user is banned. | Long |
+Controls channel moderation functions
+| Key | Type | Default | Description |
+| --- | ---- | ------- | ----------- |
+| BanEvasion | Bool | True | If TRUE, bans any users who join that are on the bot's internal ban list. |
+| PhraseBans | Bool | True | If TRUE, bans users who send any message containing a phrase on the banned phrases list. |
+| PhraseKick | Bool | True | If TRUE, kicks users instead of banning them for saying banned phrases. |
+| LevelBanW3 | Long | 0 | If >0, bans WAR3/W3XP users with a level lower than the set value. |
+| LevelBanD2 | Long | 0 | If >0, bans D2DV/D2XP users with a level lower than the set value. |
+| LevelBanMessage | String |  | The reason used when banning a user for having a low level. |
+| PeonBan | Bool | False | If TRUE, bans WAR3/W3XP users who have the default peon icon. |
+| KickOnYell | Bool | False | If TRUE, kicks users who send a message in ALL CAPS. Messages must be longer than 5 characters and be more than 90% uppercase. |
+| ShitlistGroup | String |  | The name of a group in the user database to assign to users added to the shitlist. |
+| TagbansGroup | String |  | The name of a group in the user database to assign to phrases added to the tagban list. |
+| SafelistGroup | String |  | The name of a group in the user database to assign to phrases added to the safelist. |
+| RetainOldBans | Bool | False | Keeps bans on the internal ban list even after the issuing operator leaves the channel. |
+| StoreAllBans | Bool | False | Adds bans from other operators to the bot's internal ban list. |
+| ProtectMessage | String | Lockdown | The reason used when banning users when Moderation\ChannelProtect is enabled. |
+| RemoveIdleUsers | Bool | False | If TRUE, bans users who are in the channel longer than a set time without saying anything. See Moderation\IdleBanDelay |
+| IdleBanDelay | Long | 300 | The number of seconds from when a user last talked before they will be banned if Moderation\RemoveIdleUsers is enabled. |
+| KickIdleUsers | Bool | False | Kicks users instead of banning them when Moderation\RemoveIdleUsers is enabled. |
+| IPBans | Bool | True | Enables use of the /ipban command and automatically bans any users with the SQUELCHED flag. |
+| BanUDPPlugs | Bool | False | If TRUE, automatically bans users with the UDP plug flag. |
+| AutoSafelistLevel | Long | 20 | The level of rank required to be safe from auto-moderation functions. |
+| ChannelProtect | Bool | False | If TRUE, automatically bans any non-safelisted users who join the channel. |
+| QuietTime | Bool | False | If TRUE, bans any non-safelisted users in the channel who send a message. |
+| QuietTimeKick | Bool | False | If TRUE, kicks users who talk when Moderation\QuietTime is enabled instead of banning them. |
+| PingBan | Bool | False | If TRUE, bans users with a ping value higher than the level configured in Moderation\PingBanLevel |
+| PingBanLevel | Long | 5000 | The maximum allowed ping before a user is banned when Moderation\PingBan is enabled. |
+
+### UI
+Controls the look and function of the bot's user interface.
+| Key | Type | Default | Description |
+| --- | ---- | ------- | ----------- |
+|  |  |  |  |
+|  |  |  |  |
+|  |  |  |  |
+|  |  |  |  |
+|  |  |  |  |
+
 
 ## In the code
 ### Adding a new setting
