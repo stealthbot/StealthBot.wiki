@@ -1,20 +1,7 @@
 All of the functional configuration for a bot profile is stored in a file called Config.ini. 
-This file is divided into several sections for different types of settings:
-* **Main**: general purpose settings
-* **Client**: game client settings
-* **Features**: general bot features
-* **Moderation**: channel moderation features
-* **UI**: user interface controls
-* **UI-Position**: recorded position of the bot window
-* **Logging**: chat logging settings
-* **Queue**: outbound message queue / anti-flood settings
-* **Scripting**: scripting system settings
-* **Emulation**: advanced settings to control how the bot emulates the BNCS protocol
-* **Debug**: debugging settings
-* **FilePaths**: overrides the directory to search for bot files in
 
 ## Settings Explained
-(WIP)
+
 ### Main
 General purpose settings.
 
