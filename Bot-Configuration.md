@@ -200,9 +200,47 @@ Tunes the bot's outbound message queue (prevents being kicked for flooding when 
 Controls the bot's scripting system.
 | Key | Type | Default | Description |
 | --- | ---- | ------- | ----------- |
-|  |  |  |  |
-|  |  |  |  |
+| DisableScripts | Bool | False | Disables the entire scripting system |
+| AllowUI | Bool | True | Allows scripts to create forms and modify UI elements. |
+| ScriptViewer | String |  | Path to a program used to view and edit scripts when opened from the scripting menu. Defaults to the system default handler for the script's file type. |
+| ScriptViewerArgs | String |  | Optional command-line parameters passed to the script viewer program when opening a file. |
 
+### Emulation
+Controls specifics of the bot's emulation of the Battle.net protocol.
+| Key | Type | Default | Description |
+| --- | ---- | ------- | ----------- |
+| IgnoreClanInvites | Bool | False | Ignores invites to WarCraft 3 clans. |
+| IgnoreKeyLength | Bool | False | Allows any length CD key to be used with any product. (Warning! Use at your own risk, may result in an IP ban.) |
+| PingSpoof | Long | 0 | Exploits server behavior to give the bot a fake ping value.<ul><li>0: no spoofing</li><li>1: 0 ms (send response early)</li><li>2: ignore request</li></ul>This may not work on some servers that have dynamic ping updates. |
+| UseUDP | Bool | False | Gives the bot a UDP plug flag (not available on D2DV/D2XP or WAR3/W3XP) |
+| CustomStatstring | String |  | Allows you to customize your statstring on supported products (DSHR and DRTL only) |
+| ForceDefaultLocaleID | Bool | False | Forces the bot to use locale ID 1033 (US English) instead of the system locale. |
+| UDPString | String | bnet | Modifies the token code used to validate a client as supporting UDP. |
+| KeyOwner | String |  | If set, the name is registered as being the owner of the bot's CD key. Defaults to the bot's username. |
+| LowerCasePassword | Bool | True | If FALSE, passwords for OLS (non-WAR3) accounts will NOT be lowercased before hashing. May cause incompatibility with other bots not being able to login to your account. |
+| IgnoreVersionCheck | Bool | False | Ignores the response from the server's version check and attempts to continue the connection sequence. |
+| PredefinedGateway | String |  | If set, disables automatic gateway detection and treats the client as being on the set gateway. Used with UI\NamespaceConvention |
+| ForceJoinDefaultChannel | Bool | False | Joins the product's home channel (and receives the server's MotD) before joining the channel configured in Client\HomeChannel. |
+| MaxMessageLength | Long | 223 | The maximum length of a chat message before it is split into multiple messages. See also Features\MultiLinePostfix. |
+| AutoCreateChannels | String | ALWAYS | Controls behavior when joining a channel from the channel list.<ul><li>ALERT: Shows an error message when the channel is unavailable. (NoCreate join)</li><li>NEVER: Does nothing if the channel is unavailable. (NoCreate join with filtered error message)</li><li>ALWAYS: Attempts to create the channel if it is unavailable. (Force join)</li></ul> |
+| RegisterEmailAction | String | PROMPT | Controls the bot's response to being requested to register an email address for an account.<ul><li>VALUE: Registers the value set in Emulation\RegisterEmailDefault as the bot's email address</li><li>PROMPT: Prompts the user to enter an email address to register</li><li>NEVERASK: Registers an empty email address, preventing the request from happening again.</li><li>ASKLATER: Ignores the request</li></ul> |
+| RegisterEmailDefault | String |  | The email address registered when Emulation\RegisterEmailAction is set to VALUE. |
+| RegisterEmailChange | String |  | The email address used when changing your email address with Client\AccountMode set to CHANGEEMAIL. |
+| RealmServerPassword | String | password | Overrides the password used to login to the realm server |
+| RealmAccountMaxCharacters | Long | 8 | Overrides the limit for the number of characters allowed on a Diablo 2 realm account. Use with caution! |
+| ProtocolID | Long | 0 | Overrides the ProtocolID value sent in SID_AUTH_INFO (0x50). Use with caution! |
+| PlatformID | String | IX86 | Overrides the PlatformID value sent in SID_AUTH_INFO (0x50), SID_STARTVERSIONING (0x06) and SID_REPORTVERSION (0x07). Use with caution! |
+| ProductLanguage | String |  | Overrides the language value sent in SID_AUTH_INFO (0x50). Use with caution! |
+| ServerCommandList | String | w %,whisper %,m %,msg %,f m,clan mail,c mail,clan motd,c motd,away,dnd,ban %,kick %,j,join,channel,me,emote |  |
+| GatewayDelimeter | String | # | The string used to separate usernames from the gateway component (Bob@USEast vs Bob#USEast) |
+| XXVerByte | Long | -1 | Overrides the version byte sent when logging into products indicated by XX. Value should be hexadecimal. XX can be:<ul><li>W2: WarCraft 2</li><li>SC: StarCraft</li><li>D2: Diablo 2 (non-expansion)</li><li>D2X: Diablo 2: Expansion</li><li>W3: WarCraft 3</li><li>D1: Diablo Retail</li><li>DS: Diablo Shareware</li><li>JS: Japanese StarCraft</li><li>SS: StarCraft Shareware</li></ul> |
+| XXLogonSystem | Long | -1 | Overrides the logon mechanism used by products indicated by XX.<ul><li>1: NLS (SID_AUTH_*)</li><li>2: OLS (SID_CLIENTID2)</li><li>3: LLS (SID_CLIENTID)</li></ul> XX can be:<ul><li>W2: WarCraft 2</li><li>SC: StarCraft</li><li>D2: Diablo 2 (non-expansion)</li><li>D2X: Diablo 2: Expansion</li><li>W3: WarCraft 3</li><li>D1: Diablo Retail</li><li>DS: Diablo Shareware</li><li>JS: Japanese StarCraft</li><li>SS: StarCraft Shareware</li></ul> |
+
+### Debug
+Controls specifics of the bot's emulation of the Battle.net protocol.
+| Key | Type | Default | Description |
+| --- | ---- | ------- | ----------- |
+| WardenFlags | Long | 0 | Bitwise flags used to control debugging behavior of WardenDLL.<ul><li>1: SAVE_CHECKS</li><li>2: SAVE_UNKNOWN</li><li>4: LOG_CHECKS</li><li>8: LOG_PACKETS</li><li>16: DEBUG_MODE</li><li>32: USE_GAME_FILES</li></ul> |
 
 
 
